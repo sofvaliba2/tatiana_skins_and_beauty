@@ -32,6 +32,7 @@ return [
     'login'                => [AuthController::class, 'login', 'publico'],
     'registro'             => [AuthController::class, 'registro', 'publico'],
     'recuperar'            => [AuthController::class, 'recuperar', 'publico'],
+    'restablecer'          => [AuthController::class, 'restablecer', 'publico'],
     'logout'               => [AuthController::class, 'logout', 'publico'],
 
     // Panel del cliente
@@ -39,6 +40,7 @@ return [
     'perfil'               => [ClienteController::class, 'perfil', 'cliente'],
     'mis_compras'          => [ClienteController::class, 'compras', 'cliente'],
     'detalle_compra'       => [ClienteController::class, 'detalleCompra', 'cliente_personal'],
+    'comprobante_compra'   => [ClienteController::class, 'comprobanteCompra', 'cliente_personal'],
 
     // Reservas
     'reserva_nueva'        => [ReservaController::class, 'nueva', 'cliente'],

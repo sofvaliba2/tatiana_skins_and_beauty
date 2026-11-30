@@ -6,6 +6,7 @@ require __DIR__ . '/../layout/header.php';
 ?>
 <section class="section">
     <div class="container">
+        <p style="margin-bottom:1rem"><?= enlace_volver('catalogo', [], 'Volver al catálogo') ?></p>
         <p class="muted" style="font-size:.9rem;margin-bottom:1rem">
             <a href="<?= ruta('catalogo') ?>">Catálogo</a> /
             <?php if ($producto['id_categoria'] !== null): ?>
@@ -16,9 +17,9 @@ require __DIR__ . '/../layout/header.php';
 
         <div style="display:grid;grid-template-columns:minmax(240px,380px) 1fr;gap:2.5rem;align-items:start" class="detalle-grid">
             <div class="card" style="padding:2rem;text-align:center">
-                <div class="producto-img" style="height:240px;display:flex;align-items:center;justify-content:center">
+                <div class="producto-img" style="height:240px;width:100%;display:flex;align-items:center;justify-content:center">
                     <?php if (!empty($producto['imagen_url']) && is_file(BASE_PATH . '/public/' . $producto['imagen_url'])): ?>
-                        <img src="<?= BASE_URL . '/' . e($producto['imagen_url']) ?>" alt="<?= e($producto['nombre_producto']) ?>" style="max-height:100%;border-radius:12px">
+                        <img class="ajustar" src="<?= BASE_URL . '/' . e($producto['imagen_url']) ?>" alt="<?= e($producto['nombre_producto']) ?>">
                     <?php else: ?>
                         <?= frasco() ?>
                     <?php endif; ?>

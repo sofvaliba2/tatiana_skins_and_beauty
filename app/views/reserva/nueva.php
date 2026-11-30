@@ -41,6 +41,7 @@ $preguntasZona = [
 
 <section class="section" style="padding-top:2.5rem">
     <div class="container">
+        <p style="margin-bottom:1.2rem"><?= enlace_volver('panel', [], 'Volver a mi panel') ?></p>
         <?php $paso = 1; require __DIR__ . '/_stepper.php'; ?>
 
         <?php if (!empty($errores['_general'])): ?>
@@ -54,7 +55,7 @@ $preguntasZona = [
                 <a class="btn btn-outline" href="<?= ruta('home') ?>">Volver al inicio</a>
             </div>
         <?php else: ?>
-        <form method="post" action="<?= ruta('reserva_nueva') ?>" class="book-layout" id="form-reserva">
+        <form method="post" action="<?= ruta('reserva_nueva') ?>" class="book-layout" id="form-reserva" data-guardar>
             <?= csrf() ?>
             <div class="form-card">
                 <div class="field">

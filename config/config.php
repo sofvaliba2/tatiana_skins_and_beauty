@@ -45,3 +45,10 @@ define('PAGO_QR_TITULAR', env('PAGO_QR_TITULAR', 'Tatiana Skin and Beauty'));
 define('PAGO_QR_BANCO', env('PAGO_QR_BANCO', ''));
 define('PAGO_QR_CUENTA', env('PAGO_QR_CUENTA', ''));
 define('PAGO_QR_PAYLOAD', env('PAGO_QR_PAYLOAD', ''));
+
+// ---------------------------------------------------------------------------
+// Correo (recuperación de contraseña)
+// ---------------------------------------------------------------------------
+// El remitente, el servidor SMTP y las credenciales se centralizan en
+// config/smtp.php y se leen desde variables de entorno / .env.
+// Nunca se muestra el enlace de recuperación en pantalla: solo se envía por correo.

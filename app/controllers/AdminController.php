@@ -180,13 +180,81 @@ final class AdminController extends Controller
         $pagina = max(1, $this->entero('p', 1));
 
         if ($this->esPost()) {
+            $accion = $this->texto('accion');
+            if ($accion === 'eliminar' || $accion === 'reactivar') {
+                $this->procesarBajaProducto($accion);
+                return;
+            }
             $this->guardarProducto();
         }
 
-        ['filas' => $productos, 'total' => $total] = Producto::buscar($q, '', $pagina, self::POR_PAGINA);
+        $editar = null;
+        $idEditar = $this->texto('editar');
+        if ($idEditar !== '') {
+            $editar = Producto::porId($idEditar);
+            if ($editar === null) {
+                Flash::error('El producto que intentas editar no existe.');
+                $this->redirigir('admin_inventario', array_filter(['q' => $q]));
+            }
+        }
+
+        ['filas' => $productos, 'total' => $total] = Producto::buscar($q, '', $pagina, self::POR_PAGINA, true);
         $categorias = Producto::categorias();
 
-        $this->vista('admin/inventario.php', compact('productos', 'categorias', 'q', 'pagina', 'total'));
+        $this->vista('admin/inventario.php', compact('productos', 'categorias', 'q', 'pagina', 'total', 'editar'));
+    }
+
+    /** Eliminación física o baja lógica de productos (solo administradores). */
+    private function procesarBajaProducto(string $accion): void
+    {
+        $q = $this->texto('q');
+        if (!Auth::esAdmin()) {
+            Flash::error('No tienes permiso para modificar productos.');
+            $this->redirigir('admin_inventario', array_filter(['q' => $q]));
+        }
+
+        $id = $this->texto('id_producto');
+        $producto = Producto::porId($id);
+        if ($producto === null) {
+            Flash::error('El producto ya no existe.');
+            $this->redirigir('admin_inventario', array_filter(['q' => $q]));
+        }
+
+        if ($accion === 'reactivar') {
+            if (Producto::activar($id)) {
+                Flash::ok('Producto reactivado y disponible nuevamente.');
+            } else {
+                Flash::error('No se pudo reactivar el producto.');
+            }
+            $this->redirigir('admin_inventario', array_filter(['q' => $q]));
+        }
+
+        $relaciones = Producto::relaciones($id);
+        $historial = array_sum($relaciones);
+        if ($historial > 0) {
+            // Hay compras, promociones o servicios asociados: baja lógica.
+            $detalle = [];
+            if ($relaciones['compras'] > 0) {
+                $detalle[] = $relaciones['compras'] . ' compra(s)';
+            }
+            if ($relaciones['promociones'] > 0) {
+                $detalle[] = $relaciones['promociones'] . ' promoción(es)';
+            }
+            if ($relaciones['servicios'] > 0) {
+                $detalle[] = $relaciones['servicios'] . ' servicio(s)';
+            }
+            if (Producto::desactivar($id)) {
+                Flash::ok('El producto tiene historial (' . implode(', ', $detalle)
+                    . '), por eso se dio de baja en vez de eliminarse. Su información se conserva.');
+            } else {
+                Flash::error('No se pudo dar de baja el producto.');
+            }
+        } elseif (Producto::eliminar($id)) {
+            Flash::ok('Producto eliminado correctamente.');
+        } else {
+            Flash::error('No se pudo eliminar el producto.');
+        }
+        $this->redirigir('admin_inventario', array_filter(['q' => $q]));
     }
 
     private function guardarProducto(): void
@@ -242,7 +310,31 @@ final class AdminController extends Controller
         $pagina = max(1, $this->entero('p', 1));
 
         if ($this->esPost()) {
-            $this->registrarVenta();
+            $accion = $this->texto('accion');
+            if ($accion === 'pago_confirmar') {
+                $id = $this->entero('id_compra');
+                if (Compra::confirmarPago($id, Auth::id())) {
+                    Flash::ok('Pago de la compra #' . $id . ' confirmado.');
+                } else {
+                    Flash::error('No se pudo confirmar el pago de esa compra.');
+                }
+            } elseif ($accion === 'pago_rechazar') {
+                $id = $this->entero('id_compra');
+                $motivo = trim((string)($_POST['motivo'] ?? ''));
+                if ($motivo === '') {
+                    $motivo = 'Comprobante rechazado por el personal.';
+                }
+                if (Compra::rechazarPago($id, $motivo, Auth::id())) {
+                    Flash::ok('Comprobante de la compra #' . $id . ' rechazado. El stock fue devuelto.');
+                } else {
+                    Flash::error('No se pudo rechazar el comprobante de esa compra.');
+                }
+            } else {
+                $this->registrarVenta();
+            }
+            $this->redirigir('admin_ventas', array_filter([
+                'fecha' => $fecha, 'mes' => $mes, 'anio' => $anio,
+            ]));
         }
 
         ['filas' => $ventas, 'total' => $total] = Compra::ventas($fecha, $pagina, self::POR_PAGINA, $mes, $anio);
