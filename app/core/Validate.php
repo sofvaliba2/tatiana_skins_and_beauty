@@ -12,7 +12,7 @@ final class Validate
         return new self();
     }
 
-    public function texto(string $campo, string $etiqueta, int $min = 1, int $max = 255): self
+    public function texto(string $campo, string $etiqueta, int $min = 3, int $max = 255): self
     {
         $v = trim((string)($_POST[$campo] ?? ''));
         if ($v === '' && $min > 0) {
@@ -40,7 +40,7 @@ final class Validate
 
 
 
-    public function nombrePersona(string $campo, string $etiqueta, int $min = 2, int $max = 60, bool $obligatorio = true): self
+    public function nombrePersona(string $campo, string $etiqueta, int $min = 3, int $max = 60, bool $obligatorio = true): self
     {
         $v = trim((string)($_POST[$campo] ?? ''));
         $v = preg_replace('/\s+/u', ' ', $v) ?? $v;
