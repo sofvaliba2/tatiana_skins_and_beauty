@@ -15,13 +15,13 @@ use App\Models\Servicio;
 use App\Models\Sucursal;
 use App\Models\Usuario;
 
-/**
- * Panel de trabajo para empleados (ROL02).
- *
- * Todas las operaciones de agenda, clientes e historial se limitan a la
- * sucursal asignada al usuario. Las ventas validan precios y stock en el
- * servidor y generan un comprobante interno.
- */
+
+
+
+
+
+
+
 final class EmpleadoController extends Controller
 {
     private const POR_PAGINA = 10;
@@ -258,7 +258,7 @@ final class EmpleadoController extends Controller
         ));
     }
 
-    /** Confirma o rechaza el comprobante de una compra de la sucursal del empleado. */
+
     private function verificarPagoCompra(array $ctx, string $accion): void
     {
         $id = $this->entero('id_compra');
@@ -578,7 +578,7 @@ final class EmpleadoController extends Controller
         $this->redirigir('empleado_ventas');
     }
 
-    /** Convierte las líneas del formulario en ítems validados para Compra::crear(). */
+
     private function itemsDeVenta(): array
     {
         $selecciones = $_POST['item'] ?? [];

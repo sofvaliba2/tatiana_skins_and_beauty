@@ -135,7 +135,7 @@ final class CatalogoController extends Controller
         $this->vista('catalogo/carrito.php', compact('items', 'errores'));
     }
 
-    /** Reconstruye el carrito desde MySQL (precio, stock, nombre e imagen reales). */
+
     private function itemsDesdeSesion(): array
     {
         $sesion = is_array($_SESSION['carrito'] ?? null) ? $_SESSION['carrito'] : [];
@@ -180,11 +180,11 @@ final class CatalogoController extends Controller
         return $items;
     }
 
-    /**
-     * Paso de pago de productos: muestra el QR/datos bancarios y recibe el
-     * comprobante. La compra se crea recién cuando el comprobante es válido,
-     * para no descontar stock de carritos abandonados.
-     */
+
+
+
+
+
     public function checkout(): void
     {
         $items = $this->itemsDesdeSesion();

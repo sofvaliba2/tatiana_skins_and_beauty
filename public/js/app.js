@@ -1,7 +1,7 @@
 (function () {
     'use strict';
 
-    /* Confirmación antes de acciones destructivas (data-confirm). */
+
     document.addEventListener('submit', function (ev) {
         var form = ev.target;
         if (!form || !form.getAttribute) return;
@@ -11,7 +11,7 @@
             return;
         }
 
-        /* Evitar doble envío al presionar varias veces "Guardar". */
+
         if (form.hasAttribute('data-guardar')) {
             if (form.dataset.enviando === '1') {
                 ev.preventDefault();
@@ -37,7 +37,7 @@
         }, 6000);
     });
 
-    /* Ojo mostrar/ocultar contraseña: cambia el tipo del input y el icono. */
+
     document.addEventListener('click', function (ev) {
         var btn = ev.target.closest ? ev.target.closest('[data-password-toggle]') : null;
         if (!btn) return;
@@ -53,7 +53,7 @@
         input.focus();
     });
 
-    /* Aviso de cambios sin guardar en formularios marcados con data-guardar. */
+
     document.addEventListener('DOMContentLoaded', function () {
         document.querySelectorAll('form[data-guardar]').forEach(function (form) {
             var sucio = false;
@@ -72,7 +72,7 @@
         });
     });
 
-    /* Menú lateral en móvil: abrir / cerrar sin recargar. */
+
     document.addEventListener('click', function (ev) {
         var abrir = ev.target.closest ? ev.target.closest('[data-sidebar-open]') : null;
         var cerrar = ev.target.closest ? ev.target.closest('[data-sidebar-close]') : null;

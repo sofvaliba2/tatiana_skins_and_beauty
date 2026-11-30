@@ -1,14 +1,14 @@
 <?php
-/**
- * Cabecera pública (cliente).
- * Variables: $titulo (string), $activo (string)
- */
+
+
+
+
 require_once __DIR__ . '/helpers.php';
 $titulo = $titulo ?? 'Tatiana Skin and Beauty';
 $activo = $activo ?? '';
 $u = \App\Core\Auth::usuario();
 $carritoCount = count($_SESSION['carrito'] ?? []);
-$pendientes = (int)($avisos_cliente ?? 0); // lo calcula el controlador base
+$pendientes = (int)($avisos_cliente ?? 0);
 $esCliente = ($u['id_rol'] ?? '') === 'ROL03';
 $esStaff = in_array($u['id_rol'] ?? '', ['ROL01', 'ROL02'], true);
 $panelStaff = ($u['id_rol'] ?? '') === 'ROL02' ? 'empleado_dashboard' : 'admin_dashboard';

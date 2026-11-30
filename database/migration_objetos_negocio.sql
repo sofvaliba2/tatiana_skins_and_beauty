@@ -1,26 +1,4 @@
--- Migración: procedimientos, funciones y triggers de negocio (inventario, ventas, citas y promociones)
--- Base de datos: tatiana_skins_and_beauty_corregida
--- Ejecutar:
---   mysql -u root tatiana_skins_and_beauty_corregida < database/migration_objetos_negocio.sql
---
--- UBICACIÓN EN EL PROYECTO
---   Definición SQL ................ database/migration_objetos_negocio.sql
---   Llamadas desde backend ........ app/models/Producto.php
---                                   app/models/Compra.php
---                                   app/models/Reserva.php
---   Conexión ...................... app/core/Database.php (Database::pdo())
---   Auditoría generada ............ tablas auditoria_inventario y auditoria_negocio (MySQL)
---   Frontend ...................... NINGUNO. Las vistas y public/js/app.js solo envían
---                                   datos a rutas PHP; nunca llaman MySQL directamente.
---
--- IMPORTANTE: estos objetos NO descuentan stock. El descuento ya lo hace
--- Compra::crear() dentro de una transacción con FOR UPDATE y actualización
--- condicional. Aquí solo se consulta, se validan fechas de promoción y se
--- registra auditoría; así no hay doble descuento de inventario.
 
--- ---------------------------------------------------------------------------
--- Tablas de auditoría (solo eventos; no duplican productos ni ventas)
--- ---------------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS `auditoria_inventario` (
     `id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
     `id_producto` VARCHAR(10) NOT NULL,
@@ -45,10 +23,7 @@ CREATE TABLE IF NOT EXISTS `auditoria_negocio` (
     KEY `idx_auditoria_negocio_entidad` (`entidad`, `id_entidad`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- ---------------------------------------------------------------------------
--- Procedimiento: productos con stock bajo (solo lectura)
--- Lo usa Producto::stockBajo() en app/models/Producto.php
--- ---------------------------------------------------------------------------
+
 DROP PROCEDURE IF EXISTS `sp_productos_stock_bajo`;
 DELIMITER //
 CREATE PROCEDURE `sp_productos_stock_bajo`(IN p_umbral INT)
@@ -63,10 +38,7 @@ BEGIN
 END//
 DELIMITER ;
 
--- ---------------------------------------------------------------------------
--- Procedimiento: resumen de ventas con filtros opcionales (null = sin filtro)
--- Lo usa Compra::totales() en app/models/Compra.php
--- ---------------------------------------------------------------------------
+
 DROP PROCEDURE IF EXISTS `sp_resumen_ventas`;
 DELIMITER //
 CREATE PROCEDURE `sp_resumen_ventas`(IN p_fecha DATE, IN p_mes INT, IN p_anio INT)
@@ -79,10 +51,7 @@ BEGIN
 END//
 DELIMITER ;
 
--- ---------------------------------------------------------------------------
--- Procedimiento: agenda de citas de un día, opcionalmente por sucursal
--- Lo usa Reserva::citasDelDia() y Reserva::citasDelDiaSucursal()
--- ---------------------------------------------------------------------------
+
 DROP PROCEDURE IF EXISTS `sp_agenda_dia`;
 DELIMITER //
 CREATE PROCEDURE `sp_agenda_dia`(IN p_fecha DATE, IN p_sucursal VARCHAR(10))
@@ -102,9 +71,7 @@ BEGIN
 END//
 DELIMITER ;
 
--- ---------------------------------------------------------------------------
--- Funciones escalares usadas por los modelos
--- ---------------------------------------------------------------------------
+
 DROP FUNCTION IF EXISTS `fn_total_ventas_dia`;
 DELIMITER //
 CREATE FUNCTION `fn_total_ventas_dia`(p_fecha DATE)

@@ -157,8 +157,6 @@ final class Reporte extends Model
             'por_mes'   => $porMes,
         ];
     }
-
-    /** Distribución de las ventas de productos por método de pago. */
     public static function porMetodoPago(string $desde, string $hasta, ?string $sucursal = null): array
     {
         $params = [$desde, $hasta];
@@ -172,10 +170,7 @@ final class Reporte extends Model
         return self::all($sql, $params);
     }
 
-    /**
-     * Resumen de cada sucursal con el mismo formato, más los registros sin sucursal.
-     * Si se indica una sucursal, solo devuelve esa fila (o la de "Sin sucursal").
-     */
+    
     public static function porSucursal(string $desde, string $hasta, ?string $sucursal = null): array
     {
         $columnas = static function (string $comp, string $res): string {

@@ -1,5 +1,5 @@
 <?php
-/** Recomendaciones personalizadas según historial y experiencia. */
+
 $titulo = 'Recomendaciones para ti';
 $activo = 'mis_reservas';
 require __DIR__ . '/../layout/header.php';

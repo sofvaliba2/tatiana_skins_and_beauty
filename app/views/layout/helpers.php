@@ -10,7 +10,7 @@ function e($texto): string
     return htmlspecialchars((string)$texto, ENT_QUOTES, 'UTF-8');
 }
 
-/** URL de una vista del sistema: ruta('catalogo') o ruta('catalogo', ['q'=>'serum']) */
+
 function ruta(string $vista, array $params = []): string
 {
     $url = BASE_URL . '/index.php?v=' . urlencode($vista);
@@ -23,11 +23,11 @@ function ruta(string $vista, array $params = []): string
     return $url;
 }
 
-/**
- * URL de un recurso estático con versión según su fecha de modificación.
- * Evita que el navegador use una copia antigua de app.js / style.css después
- * de actualizar el sistema (motivo habitual de "el ojito no funciona").
- */
+
+
+
+
+
 function asset(string $ruta): string
 {
     $ruta = '/' . ltrim($ruta, '/');
@@ -47,7 +47,7 @@ function confirmar(string $mensaje): string
     return ' data-confirm="' . htmlspecialchars($mensaje, ENT_QUOTES, 'UTF-8') . '"';
 }
 
-/** Mensajes flash (éxito / error) en la parte superior de la vista. */
+
 function flashes(): string
 {
     $flash = \App\Core\Flash::pull();
@@ -63,7 +63,7 @@ function flashes(): string
     return $html;
 }
 
-/** Errores de validación de un campo concreto. */
+
 function error_campo(array $errores, string $campo): string
 {
     if (!empty($errores[$campo][0])) {
@@ -72,17 +72,17 @@ function error_campo(array $errores, string $campo): string
     return '';
 }
 
-/** Clase CSS de error para un campo. */
+
 function clase_campo(array $errores, string $campo): string
 {
     return !empty($errores[$campo]) ? ' input-error' : '';
 }
 
-/**
- * Campo de contraseña con botón para mostrar/ocultar (ojito).
- * Centraliza el marcado para que todos los formularios mantengan el mismo
- * comportamiento y estilo sin duplicar código.
- */
+
+
+
+
+
 function password_campo(
     string $campo,
     array $errores = [],
@@ -113,9 +113,9 @@ function password_campo(
     return $html;
 }
 
-/**
- * Controles de paginación. Devuelve cadena vacía si todo cabe en una página.
- */
+
+
+
 function paginacion(string $vista, array $params, int $total, int $pagina, int $porPagina): string
 {
     $paginas = (int)ceil($total / $porPagina);
@@ -147,22 +147,22 @@ function paginacion(string $vista, array $params, int $total, int $pagina, int $
     return $html;
 }
 
-/**
- * Botón de navegación interna "Volver". Usa rutas internas del sistema
- * (nunca history.back()) para no perder datos ni salir de la sesión.
- */
+
+
+
+
 function btn_volver(string $vista = 'home', array $params = [], string $texto = 'Volver al inicio'): string
 {
     return '<a class="btn btn-outline" href="' . e(ruta($vista, $params)) . '">' . icon('arrow-left', 16) . ' ' . e($texto) . '</a>';
 }
 
-/** Enlace de texto "Volver" para encabezados de páginas de detalle. */
+
 function enlace_volver(string $vista = 'home', array $params = [], string $texto = 'Volver al inicio'): string
 {
     return '<a class="link" href="' . e(ruta($vista, $params)) . '">' . icon('arrow-left', 15) . ' ' . e($texto) . '</a>';
 }
 
-/** Panel principal según el rol del usuario autenticado. */
+
 function destino_inicio(): string
 {
     $rol = \App\Core\Auth::usuario()['id_rol'] ?? '';
@@ -174,11 +174,11 @@ function destino_inicio(): string
     };
 }
 
-/**
- * Destino del botón "Regresar": la última pantalla interna válida.
- * Si no hay una ruta anterior válida (o el rol ya no tiene permiso),
- * devuelve el panel principal correspondiente al rol.
- */
+
+
+
+
+
 function ruta_regresar(): array
 {
     $porDefecto = ['v' => destino_inicio(), 'params' => []];
@@ -212,7 +212,7 @@ function ruta_regresar(): array
     ];
 }
 
-/** Botón "Regresar" con destino validado dentro del sistema. */
+
 function btn_regresar(string $texto = 'Regresar'): string
 {
     $d = ruta_regresar();
@@ -220,27 +220,27 @@ function btn_regresar(string $texto = 'Regresar'): string
         . icon('arrow-left', 16) . ' ' . e($texto) . '</a>';
 }
 
-/** Botón "Inicio" hacia el panel del rol correspondiente. */
+
 function btn_inicio(): string
 {
     return '<a class="btn btn-outline btn-sm" href="' . e(ruta(destino_inicio())) . '">'
         . icon('home', 16) . ' Inicio</a>';
 }
 
-/** Estado vacío cuando una tabla/lista no tiene datos. */
+
 function vacio(string $mensaje, string $icono = 'search'): string
 {
     return '<div class="empty">' . icon($icono, 40) . '<p>' . e($mensaje) . '</p></div>';
 }
 
-/** Insignia de estado de una reserva o compra. */
+
 function estado(string $e): string
 {
     $k = strtolower($e);
     return '<span class="badge-st st-' . e($k) . '">' . e(ucfirst($e)) . '</span>';
 }
 
-/** Insignia legible del estado del pago de una reserva. */
+
 function estado_pago(string $estadoPago): string
 {
     $mapa = [
@@ -257,7 +257,7 @@ function estado_pago(string $estadoPago): string
     return '<span class="badge-st ' . $clase . '">' . e($texto) . '</span>';
 }
 
-/** URL pública de un archivo guardado (uploads/...), absoluta o relativa. */
+
 function url_archivo(?string $ruta): string
 {
     $ruta = trim((string)$ruta);
@@ -274,11 +274,11 @@ function url_archivo(?string $ruta): string
     return BASE_URL . '/' . $ruta;
 }
 
-/**
- * Indica si un archivo local (comprobante, imagen) existe realmente en public/.
- * Las URLs externas se consideran válidas. Evita enlaces rotos cuando el
- * registro existe en MySQL pero el archivo no está en el servidor.
- */
+
+
+
+
+
 function archivo_existe(?string $ruta): bool
 {
     $ruta = trim((string)$ruta);
@@ -295,7 +295,7 @@ function archivo_existe(?string $ruta): bool
     return is_file(BASE_PATH . '/public/' . $ruta);
 }
 
-/** Radios Sí/No reutilizables en formularios dinámicos. */
+
 function radios_si_no(string $campo, string $valorActual = ''): string
 {
     $valor = strtolower(trim($valorActual));
@@ -311,13 +311,13 @@ function radios_si_no(string $campo, string $valorActual = ''): string
     return $html . '</div>';
 }
 
-/** Formato de dinero: Bs. 1,234.56 */
+
 function bs($monto): string
 {
     return 'Bs. ' . number_format((float)$monto, 2);
 }
 
-/** Dibujo de los labios del logo (manual de marca). */
+
 function lips(string $clase = ''): string
 {
     return '<svg class="' . $clase . '" viewBox="0 0 120 80" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -327,7 +327,7 @@ function lips(string $clase = ''): string
     </svg>';
 }
 
-/** Logo de Tatiana: palabra en script con labios y subtítulo. */
+
 function logo(bool $claro = false): string
 {
     $c = $claro ? 'light' : '';
@@ -337,7 +337,7 @@ function logo(bool $claro = false): string
     </a>';
 }
 
-/** Íconos de línea (estilo Feather) en SVG. */
+
 function icon(string $n, int $s = 22): string
 {
     $p = [
@@ -381,7 +381,7 @@ function icon(string $n, int $s = 22): string
     return '<svg width="' . $s . '" height="' . $s . '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $d . '</svg>';
 }
 
-/** Dibujo genérico de frasco para productos sin imagen. */
+
 function frasco(): string
 {
     return '<svg viewBox="0 0 60 80" fill="none" stroke="#54458e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">

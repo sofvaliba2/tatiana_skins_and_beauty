@@ -1,15 +1,15 @@
 <?php
 declare(strict_types=1);
 
-/**
- * Restablece las contraseñas de los usuarios de prueba con valores conocidos.
- *
- * Uso:
- *   C:\xampp\php\php.exe bin\reset_passwords.php
- *   C:\xampp\php\php.exe bin\reset_passwords.php --solo-admin
- *
- * Solo se ejecuta por CLI. No toca datos de reservas, compras ni configuración.
- */
+
+
+
+
+
+
+
+
+
 
 require __DIR__ . '/../app/bootstrap.php';
 

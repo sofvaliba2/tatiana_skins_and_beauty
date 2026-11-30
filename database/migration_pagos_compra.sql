@@ -1,5 +1,5 @@
--- Pago con QR/comprobante para compras de productos (flujo del cliente).
--- Ejecutar una sola vez sobre tatiana_skins_and_beauty_corregida.
+
+
 
 ALTER TABLE `compra`
   ADD COLUMN `estado_pago` varchar(20) NOT NULL DEFAULT 'pagado' AFTER `id_metodoPago`,

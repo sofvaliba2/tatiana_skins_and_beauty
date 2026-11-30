@@ -7,7 +7,7 @@ final class MetodoPago extends Model
 {
     public static function activos(): array
     {
-        // El estado histórico pudo guardarse como "Activo" o "activo".
+
         return self::all("SELECT * FROM metodo_pago WHERE LOWER(COALESCE(estado, 'activo')) = 'activo' ORDER BY nombre_metodoPago");
     }
 
@@ -29,7 +29,7 @@ final class MetodoPago extends Model
         return self::one('SELECT * FROM metodo_pago WHERE id_metodoPago = ?', [$id]);
     }
 
-    /** Método de pago existente y habilitado para una venta. */
+
     public static function activo(string $id): ?array
     {
         return self::one(

@@ -33,7 +33,7 @@ final class Historial extends Model
         );
     }
 
-    /** Historial de una clienta visto desde la sucursal de un empleado. */
+
     public static function deUsuarioDeSucursal(string $idUsuario, string $idSucursal): array
     {
         return self::all(
@@ -124,10 +124,10 @@ final class Historial extends Model
         }
     }
 
-    /**
-     * Añade una nueva entrada de seguimiento sin sobrescribir la ficha
-     * anterior de la clienta. Queda vinculada a la reserva de la sesión.
-     */
+
+
+
+
     public static function registrarSeguimiento(int $idReserva, array $datos): int
     {
         return Ids::insertarConEntero('historial_cliente', 'id_historial', [

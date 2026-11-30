@@ -1,9 +1,9 @@
 <?php
-/**
- * Cabecera del panel del empleado (ROL02).
- * Variables: $titulo (string), $activo (string),
- *            $sucursal_actual (array|null), $usuario_actual (array|null)
- */
+
+
+
+
+
 require_once __DIR__ . '/helpers.php';
 $titulo = $titulo ?? 'Panel';
 $activo = $activo ?? '';

@@ -5,7 +5,7 @@ require __DIR__ . '/../layout/header.php';
 $promociones = $promociones ?? [];
 $porVencer = $porVencer ?? [];
 
-/** Enlace natural de una promoción según el artículo asociado. */
+
 $enlacePromo = static function (array $p): string {
     if (!empty($p['id_producto'])) {
         return ruta('producto', ['id' => $p['id_producto']]);

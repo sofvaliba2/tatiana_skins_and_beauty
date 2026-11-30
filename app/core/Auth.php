@@ -17,8 +17,8 @@ final class Auth
             return false;
         }
 
-        // Migración transparente: al iniciar sesión, un hash antiguo se
-        // reemplaza por password_hash() sin pedirle nada extra al usuario.
+
+
         if (self::debeRehashear((string)$cuenta['password'])) {
             try {
                 Usuario::cambiarPassword((string)$cuenta['id_usuario'], $password);
@@ -114,7 +114,7 @@ final class Auth
             return password_verify($password, $guardado);
         }
 
-        // Compatibilidad con hashes HMAC-SHA256 del sistema anterior.
+
         $sal = substr(hash('sha256', $correo . '|' . APP_KEY), 0, 16);
         $legacy = base64_encode(hash_hmac('sha256', $password . '|' . $sal, APP_KEY, true));
         return hash_equals($legacy, $guardado);

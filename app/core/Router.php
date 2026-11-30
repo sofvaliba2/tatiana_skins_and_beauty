@@ -7,10 +7,10 @@ use App\Controllers\ErroresController;
 
 final class Router
 {
-    /**
-     * Roles autorizados para cada nivel de ruta.
-     * null significa acceso público.
-     */
+
+
+
+
     private const NIVELES = [
         'publico'          => null,
         'autenticado'      => ['ROL01', 'ROL02', 'ROL03'],
@@ -37,9 +37,9 @@ final class Router
         [$clase, $metodo, $nivel] = $this->rutas[$vista];
         $usuario = Auth::usuario();
 
-        // Seguimiento de la ruta interna anterior para los botones "Regresar".
-        // Solo se actualiza en GET (nunca en POST ni en descargas) para que un
-        // formulario o un export no reemplace el destino de regreso.
+
+
+
         if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'GET'
             && !isset($_GET['export'])
             && !in_array($vista, ['login', 'restablecer'], true)) {

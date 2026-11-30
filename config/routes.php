@@ -13,13 +13,13 @@ use App\Controllers\PromocionController;
 use App\Controllers\ReservaController;
 
 return [
-    // Sitio público
+
     'home'                 => [HomeController::class, 'index', 'publico'],
     'servicios'            => [HomeController::class, 'servicios', 'publico'],
     'promociones'          => [PromocionController::class, 'index', 'publico'],
     'ayuda'                => [HomeController::class, 'ayuda', 'publico'],
 
-    // Catálogo y carrito
+
     'catalogo'             => [CatalogoController::class, 'index', 'publico'],
     'producto'             => [CatalogoController::class, 'detalle', 'publico'],
     'carrito'              => [CatalogoController::class, 'carrito', 'cliente'],
@@ -28,21 +28,21 @@ return [
     'quitar_carrito'       => [CatalogoController::class, 'quitar', 'cliente'],
     'checkout'             => [CatalogoController::class, 'checkout', 'cliente'],
 
-    // Autenticación
+
     'login'                => [AuthController::class, 'login', 'publico'],
     'registro'             => [AuthController::class, 'registro', 'publico'],
     'recuperar'            => [AuthController::class, 'recuperar', 'publico'],
     'restablecer'          => [AuthController::class, 'restablecer', 'publico'],
     'logout'               => [AuthController::class, 'logout', 'publico'],
 
-    // Panel del cliente
+
     'panel'                => [ClienteController::class, 'panel', 'cliente'],
     'perfil'               => [ClienteController::class, 'perfil', 'cliente'],
     'mis_compras'          => [ClienteController::class, 'compras', 'cliente'],
     'detalle_compra'       => [ClienteController::class, 'detalleCompra', 'cliente_personal'],
     'comprobante_compra'   => [ClienteController::class, 'comprobanteCompra', 'cliente_personal'],
 
-    // Reservas
+
     'reserva_nueva'        => [ReservaController::class, 'nueva', 'cliente'],
     'reserva_pago'         => [ReservaController::class, 'pago', 'cliente'],
     'reserva_formulario'   => [ReservaController::class, 'formulario', 'cliente'],
@@ -52,7 +52,7 @@ return [
     'comprobante_pago'     => [ReservaController::class, 'comprobantePago', 'cliente_personal'],
     'recomendaciones'      => [ReservaController::class, 'recomendaciones', 'cliente'],
 
-    // Administración (solo ROL01)
+
     'admin_dashboard'      => [AdminController::class, 'dashboard', 'admin'],
     'admin_clientes'       => [AdminController::class, 'clientes', 'admin'],
     'admin_citas'          => [AdminController::class, 'citas', 'admin'],
@@ -67,7 +67,7 @@ return [
     'admin_perfil'         => [AdminSistemaController::class, 'perfil', 'admin'],
     'admin_config'         => [AdminSistemaController::class, 'config', 'admin'],
 
-    // Panel del empleado (solo ROL02)
+
     'empleado_dashboard'      => [EmpleadoController::class, 'dashboard', 'empleado'],
     'empleado_clientes'       => [EmpleadoController::class, 'clientes', 'empleado'],
     'empleado_citas'          => [EmpleadoController::class, 'citas', 'empleado'],
@@ -77,7 +77,7 @@ return [
     'empleado_comprobante'    => [EmpleadoController::class, 'comprobante', 'empleado'],
     'empleado_perfil'         => [EmpleadoController::class, 'perfil', 'empleado'],
 
-    // Errores
+
     'error_403'            => [ErroresController::class, 'denegado', 'publico'],
     'error_404'            => [ErroresController::class, 'noEncontrado', 'publico'],
 ];

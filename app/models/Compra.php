@@ -5,17 +5,17 @@ namespace App\Models;
 
 final class Compra extends Model
 {
-    /**
-     * Registra una venta con productos y/o servicios.
-     *
-     * Los precios y el stock se leen de la base de datos dentro de la misma
-     * transacción. El navegador nunca define el precio ni descuenta stock.
-     *
-     * Formatos aceptados por cada ítem:
-     *   ['tipo' => 'producto', 'id' => 'PROD01', 'cantidad' => 2]
-     *   ['tipo' => 'servicio', 'id' => 'SERV01', 'cantidad' => 1]
-     * También se mantiene el formato anterior ['id' => ..., 'precio' => ..., 'cantidad' => ...].
-     */
+
+
+
+
+
+
+
+
+
+
+
     public static function crear(
         string $idUsuario,
         ?string $idMetodo,
@@ -190,7 +190,7 @@ final class Compra extends Model
         );
     }
 
-    /** Ventas recientes para el panel del empleado. */
+
     public static function recientes(int $limite = 10): array
     {
         return self::all(
@@ -204,7 +204,7 @@ final class Compra extends Model
         );
     }
 
-    /** Ventas recientes de clientas vinculadas a una sucursal. */
+
     public static function recientesDeSucursal(string $idSucursal, int $limite = 10): array
     {
         return self::all(
@@ -240,7 +240,7 @@ final class Compra extends Model
         );
     }
 
-    /** Comprobante de pago de una compra (binario en MySQL o ruta en disco). */
+
     public static function comprobantePago(int $idCompra): ?array
     {
         $compra = self::one(
@@ -264,7 +264,7 @@ final class Compra extends Model
         ];
     }
 
-    /** El personal confirma el pago de una compra con comprobante pendiente. */
+
     public static function confirmarPago(int $idCompra, string $verificadoPor = ''): bool
     {
         $compra = self::one('SELECT id_compra, estado_pago FROM compra WHERE id_compra = ?', [$idCompra]);
@@ -280,10 +280,10 @@ final class Compra extends Model
         return $afectadas === 1;
     }
 
-    /**
-     * Rechaza el comprobante y devuelve las unidades al inventario, porque la
-     * compra no se completó. Solo aplica a compras en revisión.
-     */
+
+
+
+
     public static function rechazarPago(int $idCompra, string $motivo, string $verificadoPor = ''): bool
     {
         return (bool)self::transaccion(function () use ($idCompra, $motivo, $verificadoPor) {
@@ -315,7 +315,7 @@ final class Compra extends Model
         });
     }
 
-    /** Compras del sitio con comprobante pendiente de revisión. */
+
     public static function pendientesPorVerificar(int $limite = 20): array
     {
         return self::all(
@@ -335,7 +335,7 @@ final class Compra extends Model
         return (int)self::value("SELECT COUNT(*) FROM compra WHERE estado_pago = 'por_verificar'");
     }
 
-    /** Compras con comprobante pendiente asignadas a una sucursal concreta. */
+
     public static function contarPagosPorVerificarSucursal(string $idSucursal): int
     {
         return (int)self::value(
@@ -360,10 +360,10 @@ final class Compra extends Model
         );
     }
 
-    /**
-     * Ventas con filtros combinables de día exacto, mes y año sobre la fecha
-     * real guardada en MySQL.
-     */
+
+
+
+
     public static function ventas(string $fecha, int $pagina, int $porPagina, string $mes = '', string $anio = ''): array
     {
         [$where, $params] = self::filtroFecha($fecha, $mes, $anio);
@@ -382,10 +382,10 @@ final class Compra extends Model
         return ['filas' => self::all($sql, $params), 'total' => $total];
     }
 
-    /**
-     * Resumen de ventas calculado en MySQL por sp_resumen_ventas.
-     * Los filtros vacíos se envían como NULL (sin filtro) al procedimiento.
-     */
+
+
+
+
     public static function totales(string $fecha = '', string $mes = '', string $anio = ''): array
     {
         $filas = self::llamar('sp_resumen_ventas', [
@@ -396,7 +396,7 @@ final class Compra extends Model
         return $filas[0] ?? ['compras' => 0, 'monto' => 0];
     }
 
-    /** Años con ventas registradas (para el filtro de año). */
+
     public static function anios(): array
     {
         return array_map('intval', array_column(
@@ -405,7 +405,7 @@ final class Compra extends Model
         ));
     }
 
-    /** Construye el WHERE de fecha (día/mes/año) y sus parámetros. */
+
     private static function filtroFecha(string $fecha, string $mes, string $anio): array
     {
         $where = '';
@@ -425,7 +425,7 @@ final class Compra extends Model
         return [$where, $params];
     }
 
-    /** Total del día calculado por fn_total_ventas_dia (MySQL). */
+
     public static function totalDelDia(string $fecha): float
     {
         return (float)self::value('SELECT fn_total_ventas_dia(?)', [$fecha]);

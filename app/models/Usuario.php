@@ -65,7 +65,7 @@ final class Usuario extends Model
         return self::all("SELECT id_usuario, nombre, ap_paterno FROM usuario WHERE id_rol = 'ROL03' ORDER BY nombre");
     }
 
-    /** Clientas vinculadas a una sucursal (por asignación directa o por historial de citas). */
+
     public static function listaClientesDeSucursal(string $idSucursal): array
     {
         return self::all(
@@ -81,7 +81,7 @@ final class Usuario extends Model
         );
     }
 
-    /** Búsqueda de clientas limitada a la sucursal del empleado. */
+
     public static function buscarClientesDeSucursal(string $q, int $pagina, int $porPagina, string $idSucursal): array
     {
         $sql = "SELECT u.*, c.correo,
@@ -176,7 +176,7 @@ final class Usuario extends Model
         );
     }
 
-    /** Empleados (ROL02) con su cuenta y sucursal. */
+
     public static function empleados(): array
     {
         return self::all(

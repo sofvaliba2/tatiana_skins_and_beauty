@@ -124,7 +124,7 @@ $preguntasZona = [
                     <span class="hint">Las horas tachadas ya están ocupadas. Solo se muestran horarios dentro del horario de atención.</span>
                 </div>
 
-                <!-- Preguntas dinámicas: cambian según el servicio elegido -->
+
                 <div class="field">
                     <span class="label">5. Cuéntanos sobre tu piel</span>
                 </div>

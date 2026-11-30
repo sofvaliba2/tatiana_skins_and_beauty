@@ -1,9 +1,9 @@
--- Migración: seguridad de acceso (intentos de login + recuperación de contraseña)
--- Base de datos: tatiana_skins_and_beauty_corregida
--- Ejecutar: mysql -u root tatiana_skins_and_beauty_corregida < database/migration_seguridad_acceso.sql
 
--- Intentos fallidos por cuenta + IP. Persiste en servidor: no se puede evadir
--- recargando la página o cerrando el navegador.
+
+
+
+
+
 CREATE TABLE IF NOT EXISTS `seguridad_login` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
     `correo` VARCHAR(100) NOT NULL,
@@ -17,8 +17,8 @@ CREATE TABLE IF NOT EXISTS `seguridad_login` (
     KEY `idx_seguridad_bloqueo` (`bloqueado_hasta`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- Tokens de un solo uso para restablecer contraseña. Solo se guarda el hash SHA-256;
--- el token en claro viaja únicamente en el correo.
+
+
 CREATE TABLE IF NOT EXISTS `recuperacion_password` (
     `id` INT(11) NOT NULL AUTO_INCREMENT,
     `id_usuario` VARCHAR(100) NOT NULL,

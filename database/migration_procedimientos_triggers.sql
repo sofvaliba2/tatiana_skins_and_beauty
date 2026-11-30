@@ -1,18 +1,5 @@
--- Migración: procedimientos, funciones y triggers de seguridad
--- Base de datos: tatiana_skins_and_beauty_corregida
--- Ejecutar:
---   mysql -u root tatiana_skins_and_beauty_corregida < database/migration_procedimientos_triggers.sql
---
--- UBICACIÓN EN EL PROYECTO
---   Definición SQL ................ database/migration_procedimientos_triggers.sql
---   Llamadas desde backend ........ app/models/RecuperacionPassword.php
---   Auditoría generada ............ tabla auditoria_seguridad (MySQL)
---   Frontend ...................... NINGUNO. Las vistas solo envían datos a rutas PHP;
---                                   nunca llaman procedimientos ni triggers directamente.
 
--- ---------------------------------------------------------------------------
--- Tabla de auditoría (no duplica tokens ni cuentas: solo registra eventos)
--- ---------------------------------------------------------------------------
+
 CREATE TABLE IF NOT EXISTS `auditoria_seguridad` (
     `id` BIGINT(20) UNSIGNED NOT NULL AUTO_INCREMENT,
     `evento` VARCHAR(40) NOT NULL,
@@ -26,10 +13,10 @@ CREATE TABLE IF NOT EXISTS `auditoria_seguridad` (
     KEY `idx_auditoria_usuario` (`id_usuario`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- ---------------------------------------------------------------------------
--- Procedimiento: limpieza de tokens vencidos/usados
--- Lo llama RecuperacionPassword::limpiar() antes de generar un token nuevo.
--- ---------------------------------------------------------------------------
+
+
+
+
 DROP PROCEDURE IF EXISTS `sp_limpiar_recuperacion`;
 DELIMITER //
 CREATE PROCEDURE `sp_limpiar_recuperacion`(IN p_dias INT)
@@ -40,10 +27,10 @@ BEGIN
 END//
 DELIMITER ;
 
--- ---------------------------------------------------------------------------
--- Funciones: ventana de protección contra solicitudes excesivas (60 minutos)
--- Las usa RecuperacionPassword::solicitudesRecientes() y ::segundosEspera().
--- ---------------------------------------------------------------------------
+
+
+
+
 DROP FUNCTION IF EXISTS `fn_solicitudes_recientes`;
 DELIMITER //
 CREATE FUNCTION `fn_solicitudes_recientes`(p_ip VARCHAR(45))
@@ -78,9 +65,9 @@ BEGIN
 END//
 DELIMITER ;
 
--- ---------------------------------------------------------------------------
--- Trigger: auditoría al solicitar un token de recuperación
--- ---------------------------------------------------------------------------
+
+
+
 DROP TRIGGER IF EXISTS `trg_recuperacion_password_ai`;
 DELIMITER //
 CREATE TRIGGER `trg_recuperacion_password_ai`
@@ -98,9 +85,9 @@ BEGIN
 END//
 DELIMITER ;
 
--- ---------------------------------------------------------------------------
--- Trigger: auditoría cuando el token se consume
--- ---------------------------------------------------------------------------
+
+
+
 DROP TRIGGER IF EXISTS `trg_recuperacion_password_au`;
 DELIMITER //
 CREATE TRIGGER `trg_recuperacion_password_au`
@@ -114,10 +101,10 @@ BEGIN
 END//
 DELIMITER ;
 
--- ---------------------------------------------------------------------------
--- Trigger: auditoría cuando cambia la contraseña de cualquier cuenta
--- No guarda la contraseña, solo el hecho del cambio.
--- ---------------------------------------------------------------------------
+
+
+
+
 DROP TRIGGER IF EXISTS `trg_cuenta_usuario_password_au`;
 DELIMITER //
 CREATE TRIGGER `trg_cuenta_usuario_password_au`
@@ -131,9 +118,9 @@ BEGIN
 END//
 DELIMITER ;
 
--- ---------------------------------------------------------------------------
--- Trigger: auditoría cuando se activa el bloqueo temporal por intentos fallidos
--- ---------------------------------------------------------------------------
+
+
+
 DROP TRIGGER IF EXISTS `trg_seguridad_login_bloqueo_au`;
 DELIMITER //
 CREATE TRIGGER `trg_seguridad_login_bloqueo_au`

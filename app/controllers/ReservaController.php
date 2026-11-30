@@ -62,8 +62,8 @@ final class ReservaController extends Controller
                 $v->fallo('notas', 'Las notas no pueden superar 500 caracteres.');
             }
 
-            // El botón "Actualizar horarios" solo recalcula la agenda; nunca
-            // crea una reserva a medias.
+
+
             if ($accion !== 'horarios' && !$v->fallido()) {
                 $respuestas = $this->validarRespuestas($servicio, $v);
 
@@ -233,7 +233,7 @@ final class ReservaController extends Controller
         ]);
     }
 
-    /** Formulario de piel antiguo (se mantiene por compatibilidad de rutas). */
+
     public function formulario(): void
     {
         $idReserva = $this->reservaActual();
@@ -364,7 +364,7 @@ final class ReservaController extends Controller
         ]);
     }
 
-    /** Indica si la reserva tiene el comprobante guardado dentro de MySQL. */
+
     private function comprobanteEnBd(int $idReserva): bool
     {
         $comprobante = Reserva::comprobantePago($idReserva);
@@ -422,13 +422,13 @@ final class ReservaController extends Controller
         $this->vista('reserva/recomendaciones.php', ['recomendados' => $recomendados, 'historial' => $historial, 'objetivo' => $objetivo]);
     }
 
-    /**
-     * Sirve el comprobante de pago de una reserva directamente desde MySQL.
-     * Si el comprobante solo existe como archivo en disco, se envía el archivo.
-     *
-     * Permisos: el admin ve todo; el empleado solo su sucursal; el cliente
-     * únicamente sus propias reservas.
-     */
+
+
+
+
+
+
+
     public function comprobantePago(): void
     {
         $idReserva = $this->entero('id');
@@ -551,7 +551,7 @@ final class ReservaController extends Controller
         }
     }
 
-    /** Valida y normaliza únicamente las preguntas que aplican al servicio. */
+
     private function validarRespuestas(array $servicio, Validate $v): array
     {
         $tipo = Servicio::tipoTratamiento($servicio);
@@ -644,7 +644,7 @@ final class ReservaController extends Controller
         }
     }
 
-    /** Preguntas específicas por zona de depilación. */
+
     private function preguntasZona(string $zona): array
     {
         return match ($zona) {
@@ -660,7 +660,7 @@ final class ReservaController extends Controller
         };
     }
 
-    /** Guarda también las respuestas en el historial de piel del cliente. */
+
     private function guardarHistorialReserva(int $idReserva, array $servicio, array $respuestas): void
     {
         try {
@@ -690,7 +690,7 @@ final class ReservaController extends Controller
                 'observaciones_sesion'    => (string)($respuestas['observaciones'] ?? ''),
             ]);
         } catch (\Throwable $e) {
-            // La reserva ya está creada; no se pierde por un fallo del historial.
+
             error_log('[RESERVA-HISTORIAL] ' . $e->getMessage());
         }
     }

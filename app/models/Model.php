@@ -37,11 +37,11 @@ abstract class Model
         return self::ejecutar($sql, $params)->rowCount();
     }
 
-    /**
-     * Ejecuta un procedimiento almacenado y devuelve sus filas.
-     * El nombre se valida para no interpolar SQL del usuario y se cierra el
-     * cursor porque MariaDB agrega un paquete de estado después del result set.
-     */
+
+
+
+
+
     protected static function llamar(string $procedimiento, array $params = []): array
     {
         if (!preg_match('/^[A-Za-z_][A-Za-z0-9_]*$/', $procedimiento)) {

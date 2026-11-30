@@ -6,19 +6,19 @@ namespace App\Core;
 use PHPMailer\PHPMailer\Exception as PhpMailerException;
 use PHPMailer\PHPMailer\PHPMailer;
 
-/**
- * Envío de correo del sistema mediante PHPMailer + SMTP.
- *
- * La configuración del servidor se centraliza en config/smtp.php y las
- * credenciales se leen de variables de entorno/.env. Este archivo no tiene
- * credenciales y nunca muestra el enlace de recuperación en pantalla.
- */
+
+
+
+
+
+
+
 final class Correo
 {
     private static ?array $smtp = null;
     private static ?string $ultimoError = null;
 
-    /** Último motivo de fallo SMTP de esta petición (nunca incluye credenciales). */
+
     public static function ultimoError(): ?string
     {
         return self::$ultimoError;
@@ -32,7 +32,7 @@ final class Correo
         return self::$smtp;
     }
 
-    /** Carga PHPMailer. Usa vendor/autoload.php si existe; si no, los archivos vendorizados. */
+
     private static function cargarPhpMailer(): void
     {
         if (class_exists(PHPMailer::class)) {
@@ -51,7 +51,7 @@ final class Correo
         }
     }
 
-    /** Indica si hay datos SMTP suficientes para intentar un envío. */
+
     public static function configuracionCompleta(): bool
     {
         $cfg = self::configuracion();
@@ -59,7 +59,7 @@ final class Correo
             && (!$cfg['auth'] || ($cfg['user'] !== '' && $cfg['pass'] !== ''));
     }
 
-    /** Envía un correo HTML por SMTP. Devuelve true solo si el servidor lo aceptó. */
+
     public static function enviar(string $para, string $asunto, string $html, string $texto = ''): bool
     {
         self::$ultimoError = null;
@@ -103,7 +103,7 @@ final class Correo
             }
 
             $mail->Timeout = $cfg['timeout'];
-            // Nunca se escribe en la salida HTML: los mensajes van al log del servidor.
+
             $mail->SMTPDebug = $cfg['debug'];
             $mail->Debugoutput = 'error_log';
 
@@ -126,7 +126,7 @@ final class Correo
         }
     }
 
-    /** URL absoluta del enlace de restablecimiento para usar dentro del correo. */
+
     public static function enlaceRestablecer(string $token): string
     {
         $relativa = '/index.php?v=restablecer&token=' . urlencode($token);
@@ -139,11 +139,11 @@ final class Correo
             return $base . $relativa;
         }
 
-        // Último recurso en entornos sin APP_URL: URL relativa a la raíz de la app.
+
         return rtrim(defined('BASE_URL') ? (string)BASE_URL : '', '/') . $relativa;
     }
 
-    /** Plantilla HTML profesional del correo de recuperación. */
+
     public static function plantillaRecuperacion(string $nombre, string $enlace): string
     {
         $nombre = htmlspecialchars($nombre, ENT_QUOTES, 'UTF-8');
@@ -191,7 +191,7 @@ final class Correo
             . '</table></td></tr></table></body></html>';
     }
 
-    /** Versión en texto plano del correo de recuperación. */
+
     public static function plantillaTextoRecuperacion(string $nombre, string $enlace): string
     {
         $minutos = \App\Models\RecuperacionPassword::MINUTOS_VIGENCIA;

@@ -1,8 +1,8 @@
 ﻿<?php
-/**
- * Cabecera del panel interno (administrador / personal).
- * Variables: $titulo (string), $activo (string)
- */
+
+
+
+
 require_once __DIR__ . '/helpers.php';
 $titulo = $titulo ?? 'Panel';
 $activo = $activo ?? '';
@@ -15,7 +15,7 @@ function item_menu(string $vista, string $icono, string $texto, string $activo):
     return '<a class="item ' . $c . '" href="' . ruta($vista) . '">' . icon($icono, 20) . '<span>' . e($texto) . '</span></a>';
 }
 
-$avisosPendientes = (int)($avisos_admin ?? 0); // lo calcula el controlador base
+$avisosPendientes = (int)($avisos_admin ?? 0);
 $iniciales = mb_strtoupper(mb_substr($u['nombre'] ?? '?', 0, 1) . mb_substr($u['apellidos'] ?? '', 0, 1));
 $rolTexto = ($u['id_rol'] ?? '') === 'ROL01' ? 'Administrador' : 'Personal';
 ?>

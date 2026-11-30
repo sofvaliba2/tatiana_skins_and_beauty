@@ -163,8 +163,8 @@ final class AdminSistemaController extends Controller
         $mes = $this->texto('mes');
         $anio = $this->texto('anio');
 
-        // Atajos combinables de mes/año: si se elige un año (y mes) se calcula
-        // el rango real sobre las fechas guardadas en la base de datos.
+
+
         if (ctype_digit($anio) && (int)$anio > 0) {
             if (ctype_digit($mes) && (int)$mes >= 1 && (int)$mes <= 12) {
                 $desde = sprintf('%04d-%02d-01', (int)$anio, (int)$mes);
@@ -243,7 +243,7 @@ final class AdminSistemaController extends Controller
         return $id;
     }
 
-    /** Exporta un XLSX con una hoja resumen y una hoja por sucursal, todas con el mismo diseño. */
+
     private function exportarExcel(string $desde, string $hasta, string $sucursal, array $sucursales, array $promociones = []): void
     {
         $x = new Xlsx();
@@ -328,7 +328,7 @@ final class AdminSistemaController extends Controller
             $this->hojaExcelSucursal($x, $nombre, $desde, $hasta, $id, $rango);
         }
 
-        // Promociones vigentes leídas desde la BD y vinculadas a productos/servicios.
+
         $p = $x->addSheet('Promociones', [28, 26, 16, 16, 12, 15, 15, 12]);
         $x->fila($p, 1, [Xlsx::celda('TATIANA SKIN AND BEAUTY  |  PROMOCIONES VIGENTES', Xlsx::S_TITLE)], 32);
         $x->fila($p, 2, [Xlsx::celda('Generado el ' . date('d/m/Y H:i'), Xlsx::S_SUBTITLE)], 20);
@@ -365,7 +365,7 @@ final class AdminSistemaController extends Controller
         $x->descargar('reporte_tatiana_' . $desde . '_' . $hasta . '.xlsx');
     }
 
-    /** Hoja con el mismo formato para cada sucursal. */
+
     private function hojaExcelSucursal(Xlsx $x, string $nombre, string $desde, string $hasta, string $sucursal, string $rango): void
     {
         $filtro = $sucursal === '' ? null : $sucursal;
@@ -519,7 +519,7 @@ final class AdminSistemaController extends Controller
         return $d !== false && $d->format('Y-m-d') === $fecha;
     }
 
-    /** Años con actividad (ventas o reservas) para el filtro de reportes. */
+
     private function aniosReportes(): array
     {
         $lista = array_merge([(int)date('Y')], Compra::anios(), Reserva::anios());

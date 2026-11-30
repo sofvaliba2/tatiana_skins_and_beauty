@@ -3,11 +3,11 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-/**
- * Control server-side de intentos fallidos de inicio de sesión.
- * El estado vive en MySQL (cuenta + IP), por lo que no se puede evadir
- * recargando la página, cerrando el navegador o borrando cookies.
- */
+
+
+
+
+
 final class SeguridadLogin extends Model
 {
     public const MAX_INTENTOS = 5;
@@ -15,12 +15,12 @@ final class SeguridadLogin extends Model
 
     public static function ip(): string
     {
-        // Se usa REMOTE_ADDR (no X-Forwarded-For) para evitar cabeceras suplantables.
+
         $ip = trim((string)($_SERVER['REMOTE_ADDR'] ?? '127.0.0.1'));
         return mb_substr($ip === '' ? '127.0.0.1' : $ip, 0, 45);
     }
 
-    /** Estado actual: intentos, si está bloqueado y segundos restantes. */
+
     public static function estado(string $correo, string $ip): array
     {
         $fila = self::one(
@@ -34,7 +34,7 @@ final class SeguridadLogin extends Model
         $hasta = $fila['bloqueado_hasta'] !== null
             ? strtotime((string)$fila['bloqueado_hasta']) : null;
 
-        // El bloqueo es temporal: al vencer se reinicia el contador.
+
         if ($hasta !== null && $hasta <= time()) {
             self::run(
                 'UPDATE seguridad_login SET intentos = 0, bloqueado_hasta = NULL WHERE correo = ? AND ip = ?',
@@ -51,7 +51,7 @@ final class SeguridadLogin extends Model
         ];
     }
 
-    /** Registra un fallo y devuelve el estado resultante (bloqueando al llegar a 5). */
+
     public static function registrarFallo(string $correo, string $ip): array
     {
         self::run(
@@ -73,7 +73,7 @@ final class SeguridadLogin extends Model
         return $estado;
     }
 
-    /** El contador se borra por completo tras un inicio de sesión correcto. */
+
     public static function reiniciar(string $correo, string $ip): void
     {
         self::run('DELETE FROM seguridad_login WHERE correo = ? AND ip = ?', [$correo, $ip]);

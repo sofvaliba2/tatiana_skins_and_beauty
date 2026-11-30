@@ -1,8 +1,8 @@
 <?php
-/**
- * Formulario de seguimiento: se muestra desde la 2.ª reserva.
- * Variables opcionales: $ultimo (array con el historial anterior)
- */
+
+
+
+
 $titulo = 'Seguimiento de tu piel';
 $activo = 'servicios';
 $ultimo = $ultimo ?? [];

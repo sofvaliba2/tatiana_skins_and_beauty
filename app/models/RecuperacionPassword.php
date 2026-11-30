@@ -3,22 +3,22 @@ declare(strict_types=1);
 
 namespace App\Models;
 
-/**
- * Tokens de un solo uso para recuperar la contraseña.
- * El token en claro solo viaja por correo; en BD se guarda únicamente su hash SHA-256.
- * La misma tabla se usa además para limitar solicitudes excesivas por IP.
- */
+
+
+
+
+
 final class RecuperacionPassword extends Model
 {
     public const MINUTOS_VIGENCIA = 60;
     public const MAX_SOLICITUDES_POR_HORA = 5;
     public const MINUTOS_VENTANA = 60;
 
-    /**
-     * Crea un token para el correo indicado.
-     * Devuelve ['token' => string, 'correo' => string] o null si la cuenta no existe.
-     * Nunca revela al usuario si el correo está registrado.
-     */
+
+
+
+
+
     public static function crear(string $correo): ?array
     {
         $correo = mb_strtolower(trim($correo));
@@ -36,7 +36,7 @@ final class RecuperacionPassword extends Model
         return ['token' => $token, 'correo' => $correo];
     }
 
-    /** Devuelve el registro del token si es válido, no usado y no vencido. */
+
     public static function validar(string $token): ?array
     {
         if (!preg_match('/^[a-f0-9]{64}$/', $token)) {
@@ -51,7 +51,7 @@ final class RecuperacionPassword extends Model
         );
     }
 
-    /** Marca el token como usado e invalida cualquier otro token pendiente del usuario. */
+
     public static function consumir(string $token, string $idUsuario): void
     {
         self::run(
@@ -66,34 +66,34 @@ final class RecuperacionPassword extends Model
         );
     }
 
-    /**
-     * Limpieza oportunista de tokens vencidos/usados.
-     * La lógica vive en MySQL: sp_limpiar_recuperacion (ver database/migration_procedimientos_triggers.sql).
-     */
+
+
+
+
     public static function limpiar(): void
     {
         \App\Core\Database::pdo()->exec('CALL sp_limpiar_recuperacion(1)');
     }
 
-    /** Número de solicitudes de esa IP dentro de la ventana de protección. */
+
     public static function solicitudesRecientes(string $ip): int
     {
         return (int)self::value('SELECT fn_solicitudes_recientes(?)', [$ip]);
     }
 
-    /** Protección contra solicitudes excesivas: máximo 5 enlaces por IP y hora. */
+
     public static function puedeSolicitar(string $ip): bool
     {
         return self::solicitudesRecientes($ip) < self::MAX_SOLICITUDES_POR_HORA;
     }
 
-    /** Segundos que faltan para que la IP pueda volver a solicitar un enlace. */
+
     public static function segundosEspera(string $ip): int
     {
         return max(1, (int)self::value('SELECT fn_segundos_espera_recuperacion(?)', [$ip]));
     }
 
-    /** Mensaje neutro: no revela si el correo existe ni quién solicitó el enlace. */
+
     public static function mensajeEspera(int $segundos): string
     {
         $minutos = intdiv($segundos, 60);

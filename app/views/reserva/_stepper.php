@@ -1,5 +1,5 @@
 <?php
-/** Indicador de pasos de la reserva. Requiere $paso (1-3). */
+
 $pasos_reserva = ['Servicio y horario', 'Pago del anticipo', 'Recibo'];
 ?>
 <div class="stepper">

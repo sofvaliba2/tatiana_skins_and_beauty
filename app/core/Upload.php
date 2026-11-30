@@ -5,7 +5,7 @@ namespace App\Core;
 
 final class Upload
 {
-    /** Tipos de imagen aceptados y su extensión. */
+
     private const PERMITIDOS = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp'];
 
     public static function imagen(array $file, string $destinoRelativo, ?string &$error = null): ?string
@@ -21,12 +21,12 @@ final class Upload
         return $destinoRelativo;
     }
 
-    /**
-     * Valida la imagen, guarda la copia en disco y además devuelve sus datos
-     * para almacenarlos en MySQL (comprobantes de pago).
-     *
-     * @return array{ruta:string,nombre:string,tipo:string,datos:string}|null
-     */
+
+
+
+
+
+
     public static function imagenConDatos(array $file, string $destinoRelativo, ?string &$error = null): ?array
     {
         $info = self::validar($file, $error);
@@ -53,9 +53,9 @@ final class Upload
         ];
     }
 
-    /**
-     * @return array{mime:string,extension:string}|null
-     */
+
+
+
     private static function validar(array $file, ?string &$error = null): ?array
     {
         if (!isset($file['error']) || is_array($file['error'])) {
@@ -105,7 +105,7 @@ final class Upload
         return true;
     }
 
-    /** Nombre original del archivo, saneado y limitado a 255 caracteres. */
+
     private static function nombreOriginal(string $nombre): string
     {
         $nombre = trim(str_replace(["\0", '/', '\\'], ' ', $nombre));

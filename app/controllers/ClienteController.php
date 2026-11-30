@@ -105,7 +105,7 @@ final class ClienteController extends Controller
             return;
         }
 
-        // Un empleado solo puede ver comprobantes de clientas de su sucursal.
+
         if (Auth::esEmpleado()) {
             $idSucursal = (string)(Auth::usuario()['sucursal'] ?? '');
             $idCliente = (string)($compra['id_usuario'] ?? '');
@@ -123,10 +123,10 @@ final class ClienteController extends Controller
         $this->vista('cliente/detalle_compra.php', compact('compra', 'items'));
     }
 
-    /**
-     * Sirve el comprobante de pago de una compra desde MySQL, con respaldo en
-     * el archivo de disco. Mismos permisos que el detalle de la compra.
-     */
+
+
+
+
     public function comprobanteCompra(): void
     {
         $id = $this->entero('id');

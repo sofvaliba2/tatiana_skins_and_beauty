@@ -85,10 +85,10 @@ final class Servicio extends Model
         return Ids::insertarConCodigo('categoria_servicio', 'id_categoriaS', 'CS', 2, ['nombre_cservicio' => $nombre]);
     }
 
-    /**
-     * Clasifica un servicio del catálogo real como facial o depilación.
-     * No crea registros: solo usa la categoría/nombre existentes.
-     */
+
+
+
+
     public static function tipoTratamiento(array $servicio): string
     {
         $categoria = (string)($servicio['id_categoriaS'] ?? $servicio['categoria'] ?? '');
@@ -99,7 +99,7 @@ final class Servicio extends Model
         return 'facial';
     }
 
-    /** Zonas de depilación admitidas por el formulario. */
+
     public static function zonasDepilacion(): array
     {
         return [
@@ -114,7 +114,7 @@ final class Servicio extends Model
         ];
     }
 
-    /** Productos del catálogo existente relacionados con un servicio. */
+
     public static function productosRelacionados(string $idServicio, int $limite = 6): array
     {
         return self::all(

@@ -1,26 +1,26 @@
--- ============================================================================
---  Tatiana Skin and Beauty
---  Migración de mejoras: contraseñas seguras, anticipos, pagos, respuestas
---  dinámicas de reserva y relación servicio - producto.
---
---  Ejecutar una sola vez sobre la base existente:
---    mysql -u root tatiana_skins_and_beauty_corregida < database/migracion_mejoras.sql
---
---  Es idempotente en la medida de lo posible (IF NOT EXISTS / INSERT IGNORE).
--- ============================================================================
 
--- ---------------------------------------------------------------------------
--- 1. Contraseñas modernas (password_hash) y correo único
--- ---------------------------------------------------------------------------
+
+
+
+
+
+
+
+
+
+
+
+
+
 ALTER TABLE `cuenta_usuario`
     MODIFY `password` VARCHAR(255) NULL;
 
 ALTER TABLE `cuenta_usuario`
     ADD UNIQUE KEY IF NOT EXISTS `uk_cuenta_correo` (`correo`);
 
--- ---------------------------------------------------------------------------
--- 2. Nuevos datos de la reserva: tratamiento, respuestas y estado de pago
--- ---------------------------------------------------------------------------
+
+
+
 ALTER TABLE `reserva`
     ADD COLUMN IF NOT EXISTS `tipo_tratamiento` VARCHAR(30) NULL AFTER `hora`,
     ADD COLUMN IF NOT EXISTS `zona_tratamiento` VARCHAR(50) NULL AFTER `tipo_tratamiento`,
@@ -39,9 +39,9 @@ ALTER TABLE `reserva`
     ADD INDEX IF NOT EXISTS `idx_reserva_pago` (`estado_pago`),
     ADD UNIQUE KEY IF NOT EXISTS `uk_reserva_codigo_pago` (`codigo_pago`);
 
--- ---------------------------------------------------------------------------
--- 3. Historial/auditoría de pagos de reservas
--- ---------------------------------------------------------------------------
+
+
+
 CREATE TABLE IF NOT EXISTS `pago_reserva` (
     `id_pago` INT(11) NOT NULL AUTO_INCREMENT,
     `id_reserva` INT(11) NOT NULL,
@@ -63,9 +63,9 @@ CREATE TABLE IF NOT EXISTS `pago_reserva` (
     CONSTRAINT `fk_pago_metodoPago` FOREIGN KEY (`id_metodoPago`) REFERENCES `metodo_pago` (`id_metodoPago`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- ---------------------------------------------------------------------------
--- 4. Relación real servicio -> productos recomendados (solo catálogo existente)
--- ---------------------------------------------------------------------------
+
+
+
 CREATE TABLE IF NOT EXISTS `servicio_producto` (
     `id_servicio` VARCHAR(10) NOT NULL,
     `id_producto` VARCHAR(10) NOT NULL,
@@ -76,30 +76,30 @@ CREATE TABLE IF NOT EXISTS `servicio_producto` (
     CONSTRAINT `fk_sp_producto` FOREIGN KEY (`id_producto`) REFERENCES `producto` (`id_producto`) ON DELETE CASCADE
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
 
--- ---------------------------------------------------------------------------
--- 5. Métodos de pago: normalizar estado y agregar QR / Transferencia
--- ---------------------------------------------------------------------------
+
+
+
 UPDATE `metodo_pago` SET `estado` = LOWER(`estado`) WHERE `estado` IS NOT NULL;
 
 INSERT INTO `metodo_pago` (`id_metodoPago`, `nombre_metodoPago`, `tipo`, `estado`)
 VALUES ('MP02', 'QR / Transferencia', 'Digital', 'activo')
 ON DUPLICATE KEY UPDATE `nombre_metodoPago` = VALUES(`nombre_metodoPago`), `tipo` = VALUES(`tipo`);
 
--- ---------------------------------------------------------------------------
--- 6. Vínculos de ejemplo usando SOLO productos/servicios existentes.
---    (No se crean servicios ni productos ficticios.)
--- ---------------------------------------------------------------------------
-INSERT IGNORE INTO `servicio_producto` (`id_servicio`, `id_producto`, `recomendado`) VALUES
-    ('SERV01', 'PROD01', 1),   -- Hidrafacial -> Sérum Humectante
-    ('SERV01', 'PROD04', 1),   -- Hidrafacial -> Mascarilla Hidratante
-    ('SERV01', 'PROD02', 1),   -- Hidrafacial -> Crema Antiage
-    ('SERV02', 'PROD01', 1),   -- Depilación facial -> Sérum Humectante
-    ('SERV03', 'PROD03', 1),   -- Depilación axilas -> Exfoliante Corporal
-    ('SERV04', 'PROD03', 1);   -- Depilación piernas -> Exfoliante Corporal
 
--- ---------------------------------------------------------------------------
--- 7. Recalcular importes de reservas existentes
--- ---------------------------------------------------------------------------
+
+
+
+INSERT IGNORE INTO `servicio_producto` (`id_servicio`, `id_producto`, `recomendado`) VALUES
+    ('SERV01', 'PROD01', 1),
+    ('SERV01', 'PROD04', 1),
+    ('SERV01', 'PROD02', 1),
+    ('SERV02', 'PROD01', 1),
+    ('SERV03', 'PROD03', 1),
+    ('SERV04', 'PROD03', 1);
+
+
+
+
 UPDATE `reserva` r
 LEFT JOIN (
     SELECT `id_reserva`, COALESCE(SUM(`subtotal`), 0) AS total
@@ -117,7 +117,7 @@ SET
     END
 WHERE r.`precio_total` = 0;
 
--- Clasificar las reservas existentes como facial / depilación.
+
 UPDATE `reserva` r
 JOIN `detalle_reserva` dr ON dr.`id_reserva` = r.`id_reserva`
 JOIN `servicio` s ON s.`id_servicio` = dr.`id_servicio`
@@ -127,9 +127,9 @@ SET r.`tipo_tratamiento` = CASE
 END
 WHERE r.`tipo_tratamiento` IS NULL;
 
--- ---------------------------------------------------------------------------
--- 8. Verificación rápida
--- ---------------------------------------------------------------------------
+
+
+
 SELECT 'cuenta_usuario.password' AS revision, COLUMN_TYPE AS detalle
 FROM information_schema.COLUMNS
 WHERE TABLE_SCHEMA = DATABASE() AND TABLE_NAME = 'cuenta_usuario' AND COLUMN_NAME = 'password'

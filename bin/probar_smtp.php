@@ -38,7 +38,7 @@ if (!Correo::configuracionCompleta()) {
     exit(1);
 }
 
-// Envío de prueba a la propia cuenta SMTP: no crea tokens ni usa el módulo de recuperación.
+
 $enviado = Correo::enviar(
     $cfg['user'],
     'Prueba SMTP · Tatiana Skin and Beauty',

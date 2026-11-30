@@ -4,8 +4,8 @@ $activo = 'panel';
 $carrito = count($_SESSION['carrito'] ?? []);
 $totalItems = array_sum(array_column($items, 'cantidad'));
 
-// Verificación de integridad del comprobante contra los datos de MySQL:
-// cantidad × precio unitario = subtotal  y  suma de subtotales = total.
+
+
 $sumaSubtotales = 0.0;
 $itemsConError = 0;
 foreach ($items as $i) {

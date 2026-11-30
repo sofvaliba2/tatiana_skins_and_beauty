@@ -3,10 +3,10 @@ declare(strict_types=1);
 
 namespace App\Core;
 
-/**
- * Generador mínimo de archivos XLSX (Excel 2007+) sin dependencias externas.
- * Usa la paleta del sistema y permite gráficos de barras y circulares nativos.
- */
+
+
+
+
 final class Xlsx
 {
     public const S_DEFAULT  = 0;
@@ -23,10 +23,10 @@ final class Xlsx
     public const S_NOTE     = 11;
     public const S_PCT      = 12;
 
-    /** @var array<int,array{name:string,widths:array<int,float>,rows:array<int,array{cells:array,height:?int}>,charts:array,freeze:?int}> */
+
     private array $sheets = [];
 
-    /** Crea una hoja y devuelve su índice (0-based). */
+
     public function addSheet(string $name, array $widths = [], ?int $freeze = null): int
     {
         $name = preg_replace('/[\\\\\/\?\*\[\]:]/', '-', $name) ?? 'Hoja';
@@ -40,29 +40,29 @@ final class Xlsx
         return count($this->sheets) - 1;
     }
 
-    /** Celda lista para insertar. Los numéricos se escriben como números de Excel. */
+
     public static function celda($valor, int $estilo = self::S_DEFAULT): array
     {
         return ['v' => $valor, 's' => $estilo];
     }
 
-    /** Escribe una fila completa en la hoja (las filas pueden ir en cualquier orden). */
+
     public function fila(int $hoja, int $numero, array $celdas, ?int $altura = null): void
     {
         $this->sheets[$hoja]['rows'][$numero] = ['cells' => $celdas, 'height' => $altura];
     }
 
-    /**
-     * Añade un gráfico. $series = [['name' => 'Ventas', 'values' => [1,2,3]], ...].
-     * $ancla = ['c1'=>9,'f1'=>2,'c2'=>19,'f2'=>18] (columnas/filas base 0).
-     */
+
+
+
+
     public function grafico(int $hoja, string $tipo, string $titulo, array $categorias, array $series, array $ancla, string $direccion = 'col', array $colores = []): void
     {
         $colores = $colores ?: ['54458E', 'A47CB8', 'CBB2D2', 'B8801F', '8FB08A', '6E6490'];
         $this->sheets[$hoja]['charts'][] = compact('tipo', 'titulo', 'categorias', 'series', 'ancla', 'direccion', 'colores');
     }
 
-    /** Devuelve el archivo como cadena binaria. */
+
     public function bytes(): string
     {
         $archivos = [
@@ -97,7 +97,7 @@ final class Xlsx
         return self::zip($archivos);
     }
 
-    /** Envía el archivo al navegador como descarga. */
+
     public function descargar(string $nombre): void
     {
         while (ob_get_level() > 0) {

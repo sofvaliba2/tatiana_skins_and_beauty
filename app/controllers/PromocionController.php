@@ -14,7 +14,7 @@ final class PromocionController extends Controller
 {
     private const POR_PAGINA = 10;
 
-    /** Página pública de promociones. */
+
     public function index(): void
     {
         $promociones = Promocion::activas();
@@ -22,7 +22,7 @@ final class PromocionController extends Controller
         $this->vista('home/promociones.php', compact('promociones', 'porVencer'));
     }
 
-    /** Panel de administración: registro, consulta y edición. */
+
     public function admin(): void
     {
         if ($this->esPost()) {

@@ -85,16 +85,13 @@ final class Producto extends Model
         return self::all('SELECT id_producto, nombre_producto, precio, cantidad FROM producto' . $where . ' ORDER BY nombre_producto');
     }
 
-    /**
-     * Productos con poco stock. La consulta vive en MySQL:
-     * sp_productos_stock_bajo (ver database/migration_objetos_negocio.sql).
-     */
+
+
     public static function stockBajo(int $umbral = 3): array
     {
         return self::llamar('sp_productos_stock_bajo', [$umbral]);
     }
 
-    /** Conteo de stock bajo mediante fn_contar_stock_bajo (MySQL). */
     public static function contarStockBajo(int $umbral = 3): int
     {
         return (int)self::value('SELECT fn_contar_stock_bajo(?)', [$umbral]);
@@ -105,7 +102,6 @@ final class Producto extends Model
         self::run('UPDATE producto SET cantidad = cantidad - ? WHERE id_producto = ?', [$cantidad, $id]);
     }
 
-    /** Descuenta stock solo si hay unidades suficientes (evita sobreventa). */
     public static function descontarStockSeguro(string $id, int $cantidad): bool
     {
         return self::run(
@@ -125,11 +121,7 @@ final class Producto extends Model
         });
     }
 
-    /**
-     * Cuenta las relaciones históricas del producto. Si alguna existe, no se
-     * debe borrar físicamente: se aplica baja lógica para conservar compras,
-     * promociones y recomendaciones de servicios.
-     */
+
     public static function relaciones(string $id): array
     {
         return [
@@ -144,7 +136,7 @@ final class Producto extends Model
         return array_sum(self::relaciones($id)) > 0;
     }
 
-    /** Baja lógica: el producto deja de mostrarse pero su historial se conserva. */
+
     public static function desactivar(string $id): bool
     {
         return self::run('UPDATE producto SET activo = 0 WHERE id_producto = ? AND activo = 1', [$id]) > 0;
@@ -155,10 +147,7 @@ final class Producto extends Model
         return self::run('UPDATE producto SET activo = 1 WHERE id_producto = ? AND activo = 0', [$id]) > 0;
     }
 
-    /**
-     * Eliminación física solo permitida cuando no hay relaciones históricas.
-     * Devuelve false si el producto tiene historial (el llamador aplica baja lógica).
-     */
+
     public static function eliminar(string $id): bool
     {
         if (self::tieneHistorial($id)) {

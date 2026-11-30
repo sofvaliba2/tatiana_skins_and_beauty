@@ -7,7 +7,7 @@ final class Reserva extends Model
 {
     public const ESTADOS = ['pendiente', 'confirmada', 'atendida', 'cancelada'];
 
-    /** Estados del pago de una reserva. */
+
     public const ESTADOS_PAGO = [
         'sin_pago', 'pendiente_efectivo', 'por_verificar',
         'anticipo_confirmado', 'parcial', 'pagado', 'rechazado',
@@ -61,10 +61,10 @@ final class Reserva extends Model
         );
     }
 
-    /**
-     * Comprueba si una cita nueva (con su duración) se cruza con otra cita
-     * activa de la sucursal. Las citas canceladas no bloquean horarios.
-     */
+
+
+
+
     public static function conflictoHorario(string $fecha, string $hora, string $idSucursal, int $duracion, ?int $excluir = null): bool
     {
         $inicio = strtotime($fecha . ' ' . $hora);
@@ -99,7 +99,7 @@ final class Reserva extends Model
         return false;
     }
 
-    /** Evita que la misma clienta tenga dos citas idénticas el mismo día y hora. */
+
     public static function citaDuplicadaCliente(string $idUsuario, string $fecha, string $hora, string $idSucursal, ?int $excluir = null): bool
     {
         return (int)self::value(
@@ -110,10 +110,10 @@ final class Reserva extends Model
         ) > 0;
     }
 
-    /**
-     * Valida fecha, hora, horario de la sucursal y choque con otras citas.
-     * Devuelve el motivo del rechazo o null si el espacio está disponible.
-     */
+
+
+
+
     public static function motivoHorarioInvalido(
         string $fecha,
         string $hora,
@@ -152,10 +152,10 @@ final class Reserva extends Model
         return null;
     }
 
-    /**
-     * Horas libres para un servicio dentro del horario de la sucursal.
-     * Se consideran bloques de 30 minutos y la duración del servicio.
-     */
+
+
+
+
     public static function horasDisponibles(
         string $fecha,
         string $idSucursal,
@@ -301,13 +301,13 @@ final class Reserva extends Model
         );
     }
 
-    /** Agenda del día calculada por sp_agenda_dia (MySQL). */
+
     public static function citasDelDia(string $fecha): array
     {
         return self::llamar('sp_agenda_dia', [$fecha, null]);
     }
 
-    /** Agenda del día filtrada por sucursal mediante sp_agenda_dia. */
+
     public static function citasDelDiaSucursal(string $fecha, string $idSucursal): array
     {
         return self::llamar('sp_agenda_dia', [$fecha, $idSucursal]);
@@ -358,7 +358,7 @@ final class Reserva extends Model
         );
     }
 
-    /** Citas de una clienta vistas desde la sucursal de un empleado. */
+
     public static function deClienteDeSucursal(string $idUsuario, string $idSucursal): array
     {
         return self::all(
@@ -402,7 +402,7 @@ final class Reserva extends Model
         );
     }
 
-    /** Pagos con comprobante enviado que el personal todavía debe verificar. */
+
     public static function pendientesPago(): array
     {
         return self::all(
@@ -432,7 +432,7 @@ final class Reserva extends Model
         );
     }
 
-    /** Comprobantes por verificar de una sucursal concreta (panel del empleado). */
+
     public static function pendientesPagoDeSucursal(string $idSucursal): array
     {
         return self::all(
@@ -457,7 +457,7 @@ final class Reserva extends Model
         );
     }
 
-    /** Cantidad de comprobantes pendientes de verificar en una sucursal. */
+
     public static function contarPagosPorVerificarSucursal(string $idSucursal): int
     {
         return (int)self::value(
@@ -467,7 +467,7 @@ final class Reserva extends Model
         );
     }
 
-    /** Cantidad total de comprobantes pendientes de verificar. */
+
     public static function contarPagosPorVerificar(): int
     {
         return (int)self::value(
@@ -475,10 +475,10 @@ final class Reserva extends Model
         );
     }
 
-    /**
-     * Filtros combinables de la agenda: día exacto, mes y año (sobre la fecha
-     * real guardada en MySQL), estado y sucursal.
-     */
+
+
+
+
     public static function filtrar(string $fecha, string $estado, string $idSucursal, int $limite = 100, string $idCliente = '', string $mes = '', string $anio = ''): array
     {
         $sql = 'SELECT r.*, u.nombre, u.ap_paterno, u.ap_materno, u.telefono, s.nombre_sucursal, m.nombre_metodoPago,
@@ -529,7 +529,7 @@ final class Reserva extends Model
         return self::all($sql, $params);
     }
 
-    /** Años con citas registradas (para el filtro de año). */
+
     public static function anios(): array
     {
         return array_map('intval', array_column(
@@ -538,7 +538,7 @@ final class Reserva extends Model
         ));
     }
 
-    /** Reserva con datos del cliente, sucursal y método de pago. */
+
     public static function conCliente(int $idReserva): ?array
     {
         return self::one(
@@ -556,11 +556,11 @@ final class Reserva extends Model
         );
     }
 
-    /**
-     * Crea la reserva en una sola transacción. Bloquea el horario para evitar
-     * que dos clientes reserven el mismo cupo. Los importes salen del servicio
-     * guardado en MySQL, nunca de valores enviados por el navegador.
-     */
+
+
+
+
+
     public static function crear(string $idUsuario, string $idSucursal, string $fecha, string $hora, array $servicio, array $opciones = []): int
     {
         $total = round((float)($servicio['precio'] ?? 0), 2);
@@ -625,8 +625,8 @@ final class Reserva extends Model
                 ]);
 
                 if ($esEfectivo) {
-                    // Pago completo en sucursal: queda pendiente hasta que el
-                    // personal registre el dinero recibido.
+
+
                     Ids::insertarConEntero('pago_reserva', 'id_pago', [
                         'id_reserva'      => $idReserva,
                         'tipo'            => 'saldo',
@@ -645,7 +645,7 @@ final class Reserva extends Model
         });
     }
 
-    /** Reprograma una cita y reemplaza su servicio (uso del personal). */
+
     public static function actualizar(int $idReserva, string $idSucursal, string $fecha, string $hora, array $servicio): void
     {
         self::transaccion(function () use ($idReserva, $idSucursal, $fecha, $hora, $servicio) {
@@ -669,13 +669,13 @@ final class Reserva extends Model
         self::run('UPDATE reserva SET id_metodoPago = ? WHERE id_reserva = ?', [$idMetodo, $idReserva]);
     }
 
-    /**
-     * Registra el comprobante enviado por el cliente. El monto del pago se toma
-     * del anticipo guardado en la reserva; no se acepta un monto del formulario.
-     *
-     * @param array{ruta?:string,nombre?:string,tipo?:string,datos?:string} $archivo
-     *        Datos de la imagen para guardarla también dentro de MySQL.
-     */
+
+
+
+
+
+
+
     public static function registrarComprobante(int $idReserva, string $rutaComprobante, string $idMetodo, array $archivo = []): string
     {
         $reserva = self::porId($idReserva);
@@ -755,12 +755,12 @@ final class Reserva extends Model
         });
     }
 
-    /**
-     * Devuelve el comprobante más reciente de una reserva. Prioriza la imagen
-     * guardada en MySQL y, si no existe, la copia en disco.
-     *
-     * @return array{ruta:string,nombre:string,tipo:string,datos:?string}|null
-     */
+
+
+
+
+
+
     public static function comprobantePago(int $idReserva): ?array
     {
         $pago = self::one(
@@ -789,18 +789,18 @@ final class Reserva extends Model
         ];
     }
 
-    /**
-     * El personal confirma el anticipo. No suma dos veces el anticipo: usa el
-     * mayor monto ya registrado y recalcula el saldo desde el total real.
-     */
+
+
+
+
     public static function confirmarPago(int $idReserva, string $verificadoPor = ''): bool
     {
         $reserva = self::porId($idReserva);
         if ($reserva === null) {
             return false;
         }
-        // Solo se confirma un comprobante QR/transferencia pendiente de revisión.
-        // El efectivo se registra con registrarPagoEfectivo().
+
+
         if (($reserva['estado_pago'] ?? '') !== 'por_verificar') {
             return false;
         }
@@ -851,7 +851,7 @@ final class Reserva extends Model
         });
     }
 
-    /** El personal rechaza el comprobante; el cliente puede volver a enviarlo. */
+
     public static function rechazarPago(int $idReserva, string $motivo, string $verificadoPor = ''): bool
     {
         $reserva = self::porId($idReserva);
@@ -868,7 +868,7 @@ final class Reserva extends Model
         return true;
     }
 
-    /** Registra el pago completo en efectivo recibido en sucursal. */
+
     public static function registrarPagoEfectivo(int $idReserva, string $verificadoPor = ''): bool
     {
         $reserva = self::porId($idReserva);
@@ -896,7 +896,7 @@ final class Reserva extends Model
                 [$idReserva]
             );
             if ($pendiente !== null) {
-                // Cobro en efectivo de una reserva que aún no tenía pagos.
+
                 self::run(
                     "UPDATE pago_reserva
                      SET monto = ?, id_metodoPago = 'MP01', estado = 'confirmado',
@@ -905,7 +905,7 @@ final class Reserva extends Model
                     [$total, date('Y-m-d H:i:s'), $verificadoPor, $pendiente['id_pago']]
                 );
             } elseif ($restante > 0) {
-                // Saldo cobrado después de un anticipo ya confirmado.
+
                 Ids::insertarConEntero('pago_reserva', 'id_pago', [
                     'id_reserva'         => $idReserva,
                     'tipo'               => 'saldo',
@@ -944,14 +944,14 @@ final class Reserva extends Model
         }
         if ((float)($res['monto_pagado'] ?? 0) > 0
             || in_array((string)($res['estado_pago'] ?? ''), ['por_verificar', 'anticipo_confirmado', 'parcial', 'pagado'], true)) {
-            // Con dinero ya registrado, la cancelación la gestiona el personal.
+
             return false;
         }
         self::run("UPDATE reserva SET estado = 'cancelada' WHERE id_reserva = ?", [$idReserva]);
         return true;
     }
 
-    /** Importe total: columna nueva o, en reservas antiguas, suma del detalle. */
+
     public static function totalDe(array $reserva): float
     {
         $total = (float)($reserva['precio_total'] ?? 0);
@@ -968,7 +968,7 @@ final class Reserva extends Model
         return round($total, 2);
     }
 
-    /** Resumen de pago listo para las vistas. */
+
     public static function resumenPago(array $reserva): array
     {
         $total = self::totalDe($reserva);

@@ -56,7 +56,7 @@ final class Sucursal extends Model
         );
     }
 
-    /** Día de la semana en el formato usado por horario_sucursal. */
+
     public static function diaSemana(string $fecha): string
     {
         $d = \DateTime::createFromFormat('Y-m-d', $fecha);
@@ -75,7 +75,7 @@ final class Sucursal extends Model
         return $mapa[(int)$d->format('N')] ?? '';
     }
 
-    /** Horario activo de una sucursal para una fecha concreta. */
+
     public static function horarioParaFecha(string $idSucursal, string $fecha): ?array
     {
         $dia = self::diaSemana($fecha);

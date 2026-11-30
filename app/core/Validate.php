@@ -36,10 +36,10 @@ final class Validate
         return $this;
     }
 
-    /**
-     * Nombres y apellidos: solo letras (incluye acentos y ñ), espacios,
-     * apóstrofes o guiones. Acepta nombres compuestos.
-     */
+
+
+
+
     public function nombrePersona(string $campo, string $etiqueta, int $min = 2, int $max = 60, bool $obligatorio = true): self
     {
         $v = trim((string)($_POST[$campo] ?? ''));
@@ -60,7 +60,7 @@ final class Validate
         return $this;
     }
 
-    /** Deja solo los 8 dígitos del celular boliviano (quita +591, espacios y guiones). */
+
     public static function normalizarTelefono(string $valor): string
     {
         $v = preg_replace('/[\s\-\(\)\.]/', '', trim($valor)) ?? '';
@@ -87,7 +87,7 @@ final class Validate
         return $this;
     }
 
-    /** Fecha de nacimiento real, pasada y con mayoría de edad. */
+
     public function fechaNacimiento(string $campo = 'fecha_nacimiento', bool $obligatoria = true, int $edadMinima = 18): self
     {
         $v = trim((string)($_POST[$campo] ?? ''));
@@ -140,7 +140,7 @@ final class Validate
         return $this;
     }
 
-    /** Valida una lista de checkboxes contra valores permitidos. */
+
     public function opcionesRequeridas(string $campo, string $etiqueta, array $permitidas, bool $obligatorio = true): self
     {
         $valores = array_values(array_filter((array)($_POST[$campo] ?? []), 'is_string'));

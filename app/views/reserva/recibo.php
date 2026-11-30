@@ -38,7 +38,7 @@ if ($zonaTratamiento === 'otras' && !empty($respuestas['zona_otra'])) {
     $zonaTratamiento = $zonas[$zonaTratamiento];
 }
 
-// Verificación de integridad: cantidad × precio = subtotal y suma = total.
+
 $sumaSubtotales = 0.0;
 $itemsConError = 0;
 foreach ($items as $item) {

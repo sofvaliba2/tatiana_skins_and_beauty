@@ -29,7 +29,7 @@ final class AuthController extends Controller
             if ($v->fallido()) {
                 $errores = $v->errores();
             } elseif (!empty($estado['bloqueado'])) {
-                // El bloqueo se comprueba en servidor antes de validar la contraseña.
+
                 $errores['_general'][] = SeguridadLogin::mensajeBloqueo((int)$estado['segundos']);
             } else {
                 $ok = Auth::intentar($correo, (string)$_POST['password']);
@@ -40,7 +40,7 @@ final class AuthController extends Controller
                         : 'Correo o contraseña incorrectos. Intento ' . (int)$estado['intentos']
                             . ' de ' . SeguridadLogin::MAX_INTENTOS . '.';
                 } else {
-                    // Inicio de sesión correcto: se borra por completo el registro.
+
                     SeguridadLogin::reiniciar($correo, $ip);
                     $u = Auth::usuario();
                     Flash::ok('Bienvenido(a), ' . $u['nombre'] . '.');
@@ -117,11 +117,11 @@ final class AuthController extends Controller
             if ($v->fallido()) {
                 $errores = $v->errores();
             } elseif (!Correo::configuracionCompleta()) {
-                // Mensaje genérico: no revela si el correo está registrado.
+
                 $errores['_general'][] = 'No pudimos enviar el enlace en este momento. '
                     . 'Intenta nuevamente más tarde o solicita ayuda en la sucursal más cercana.';
             } elseif (!RecuperacionPassword::puedeSolicitar(SeguridadLogin::ip())) {
-                // Límite por IP. El mensaje no revela si la cuenta existe.
+
                 $errores['_general'][] = RecuperacionPassword::mensajeEspera(
                     RecuperacionPassword::segundosEspera(SeguridadLogin::ip())
                 );
@@ -137,15 +137,15 @@ final class AuthController extends Controller
                     $html = Correo::plantillaRecuperacion($nombre, $enlace);
                     $texto = Correo::plantillaTextoRecuperacion($nombre, $enlace);
 
-                    // Si falla el SMTP se registra en el log, pero la respuesta al
-                    // usuario sigue siendo idéntica para no revelar si el correo existe.
+
+
                     if (!Correo::enviar($solicitud['correo'], 'Restablece tu contraseña', $html, $texto)) {
                         error_log('[RECUPERACION] No se pudo enviar el correo a ' . $solicitud['correo']);
                     }
                 }
 
-                // La confirmación se muestra en la vista de forma persistente y
-                // siempre es la misma: nunca revela si el correo está registrado.
+
+
             }
         }
 
@@ -155,7 +155,7 @@ final class AuthController extends Controller
         ]);
     }
 
-    /** Pantalla y proceso para establecer una nueva contraseña con el token del correo. */
+
     public function restablecer(): void
     {
         $token = $this->texto('token', (string)($_POST['token'] ?? ''));
@@ -201,7 +201,7 @@ final class AuthController extends Controller
         ]);
     }
 
-    /** Destinos internos válidos para cada rol tras iniciar sesión. */
+
     private function destinosPermitidos(string $rol): array
     {
         $publicas = ['home', 'servicios', 'catalogo', 'producto', 'ayuda'];

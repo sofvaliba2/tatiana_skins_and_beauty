@@ -204,7 +204,7 @@ final class AdminController extends Controller
         $this->vista('admin/inventario.php', compact('productos', 'categorias', 'q', 'pagina', 'total', 'editar'));
     }
 
-    /** Eliminación física o baja lógica de productos (solo administradores). */
+
     private function procesarBajaProducto(string $accion): void
     {
         $q = $this->texto('q');
@@ -232,7 +232,7 @@ final class AdminController extends Controller
         $relaciones = Producto::relaciones($id);
         $historial = array_sum($relaciones);
         if ($historial > 0) {
-            // Hay compras, promociones o servicios asociados: baja lógica.
+
             $detalle = [];
             if ($relaciones['compras'] > 0) {
                 $detalle[] = $relaciones['compras'] . ' compra(s)';
@@ -459,7 +459,7 @@ final class AdminController extends Controller
         ]));
     }
 
-    /** Años para el selector de filtro (incluye siempre el año actual). */
+
     private function aniosDisponibles(array $anios): array
     {
         $lista = array_merge([(int)date('Y')], array_map('intval', $anios));

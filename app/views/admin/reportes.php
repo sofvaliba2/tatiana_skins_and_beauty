@@ -18,7 +18,7 @@ $anios = $anios ?? [(int)date('Y')];
 $meses = ['1' => 'Enero', '2' => 'Febrero', '3' => 'Marzo', '4' => 'Abril', '5' => 'Mayo', '6' => 'Junio', '7' => 'Julio', '8' => 'Agosto', '9' => 'Septiembre', '10' => 'Octubre', '11' => 'Noviembre', '12' => 'Diciembre'];
 $hayFiltros = $mes !== '' || $anio !== '';
 
-// Datos para los gráficos (con valores seguros si la vista se usa sin el controlador).
+
 $serie = $serie ?? ['etiquetas' => [], 'compras' => [], 'montos' => [], 'reservas' => [], 'por_mes' => false];
 $porMetodo = $porMetodo ?? [];
 $maxMonto = max(array_merge([1.0], array_map('floatval', $serie['montos'] ?: [0])));
